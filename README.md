@@ -1,3 +1,20 @@
+# Jon's comments about the project as a whole.  Official project documentation is beneath my commentary.
+I had little involvement with the project at the beginning due to the fact I was transferred to the group a week after the teams were formed and the direction had been set.
+
+**What I learned -** How well AI can facilitate code and hardware development.  I've seen advertisements for AI tools that take a prompt and present the requester with finished code but hadn't realized how effective that could be.  Our project extended that out into wiring diagrams, troubleshooting recommendations and even suggestions for AI models to use.
+
+**Risks of the project -** The hardware is relatively inexpensive to acquire and code development was fairly straightforward making it easy to misuse.  This sensor could allow criminals to check for the presence of homeowners prior to breaking in.  There are many military applications.
+
+**Problems with the process -** Lack of organization and direction.  There was a brainstorming session, but hands-on development of the code could only be done 1 person at a time.  We didn't effectively assign individual work using a coherent plan.  The initial concept of training the system to detect "Falling" and "Crawling" status failed due to a limitation of the radar sensor. 
+
+**Problems with the device itself -** There is a slight time-delay between real-life motion and the display updating.  The device doesn't consistently identify and display all (up to 3) people in its detection field.  When the path of 2 people cross, the device has difficulty keeping track of the separate targets.
+
+**Changes for future attempts -** We could refine the project by adding a second sensor placed 90 degrees (on its side) and use the former left/right motion input to duplicate up/down.  That would allow us to bring back the "Crawling" and "Falling" status.  Cost would be minimal for a second sensor.  If the second sensor was separate from the first, that may resolve the tracking issues.
+
+**Summary -** Overall, I feel this was a successful project (even if it required slight modification from the initial concept).  I can easily see the benefit to First Responders/emergency services/security.  The device is able to detect up to 3 human targets, read the sensor data and display it in human-readable format as well as present a graphical depiction of distance and motion.
+
+
+
 # The Dawgs — AI-Powered mmWave Radar Detection System
 
 > **IT 254 Group Project | Status: In development**
@@ -90,6 +107,27 @@ Second Group Meeting (11/3): Aaron Bestler (myself), Jack Curless, Owen McGrath,
 - Ran one iteration of the training data script. Ran into a problem and actually collected 0 data. Turned out the sensor connections to the PI had been messed up
 - After fixing the cabling problem with the sensor, ran two iterations of the training data script
 - Concluded this meeting
+
+Third Group Meeting (11/19): Aaron Bestler, Uriah Blair, Owen McGrath, Jon Hubal (Jack Curless left early for Thanksgiving break)
+
+- Connected the sensor to the Raspberry Pi 5
+- Trained model on crawling, and falling
+- Trained the model on the data collected from crawling, falling, walking, and empty room
+- Tested the model
+- The model REALLY sucked horribly
+- Moved to Old Union
+- Reset everything up
+- Validated sensor is working again
+- Retrained the data with more iterations (Uriah Blair left to work)
+- The model still sucks after retraining it
+- Upon further research we found out the sensor cannot detect change in height so we removed the crawling option and changed it to standing still
+- Changed the fields in data_logger.py and test6.py to reflect crawling being standing still now
+- Removed the falling class from the AI training file to simplify
+- Retrained the model (Owen left for dinner around this point)
+- Model is in a "workable" state
+- Had Gemini create a script that displayed the data 
+- Tested the script, it works well 
+- Meeting concluded
 
 ## Sensor Stand
 
